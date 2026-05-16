@@ -4,12 +4,15 @@
 
 ## Phase 0 — Fondations
 
-Cette phase pose les bases du projet :
+- [x] Next.js 16, Auth0, PWA Serwist, charte `brand.ts`
 
-- [x] Next.js 16 (App Router, TypeScript, Tailwind CSS 4)
-- [x] PWA : manifest, service worker (Serwist + Turbopack), page hors ligne
-- [x] Auth0 : client SDK v4, middleware, UI connexion / déconnexion
-- [ ] Configuration Auth0 tenant (à faire manuellement)
+## Phase 1 — Application ERP (référence)
+
+- [x] shadcn/ui + couleurs PEMA
+- [x] `/` : entrée minimale (Se connecter), redirect si session
+- [x] `/app` : zone protégée + shell (sidebar, header, profil)
+- [x] Tableau de bord + navigation modules (placeholders)
+- [ ] Rôles Auth0 + invitations (phase suivante)
 
 ## Prérequis
 
@@ -74,6 +77,7 @@ src/
 │   └── auth-profile.tsx    # UI connexion / profil
 ├── lib/
 │   └── auth0.ts            # Client Auth0
+├── app/                    # ERP protégé (dashboard)
 └── proxy.ts                # Routes /auth/* (Next.js 16)
 ```
 

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Providers } from "@/components/providers";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { brand } from "@/lib/brand";
 import { auth0 } from "@/lib/auth0";
 import "./globals.css";
@@ -49,7 +50,9 @@ export default async function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
-        <Providers user={session?.user}>{children}</Providers>
+        <TooltipProvider>
+          <Providers user={session?.user}>{children}</Providers>
+        </TooltipProvider>
       </body>
     </html>
   );

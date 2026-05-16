@@ -28,12 +28,18 @@ export const brand = {
   },
 
   texts: {
-    loginButton: "Se connecter à l’ERP",
-    logoutButton: "Quitter la session",
+    loginButton: "Se connecter",
+    logoutButton: "Se déconnecter",
     loading: "Vérification de votre session…",
+    entryTitle: "PEMA H-Center",
+    entrySubtitle:
+      "Accès réservé au personnel autorisé de votre établissement.",
     welcomeTitle: "PEMA H-Center",
     welcomeSubtitle:
       "Connectez-vous pour accéder aux modules de gestion de votre établissement.",
+    dashboardGreeting: "Tableau de bord",
+    dashboardHint:
+      "Les modules métier seront activés progressivement sur cette instance.",
     connectedLabel: "Session active",
     connectedHint:
       "Vous êtes connecté à la plateforme de gestion PEMA H-Center.",
