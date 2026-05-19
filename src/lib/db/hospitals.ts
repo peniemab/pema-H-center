@@ -9,6 +9,20 @@ export type HospitalRow = {
   status: HospitalStatus;
 };
 
+export type HospitalSettingsRow = HospitalRow & {
+  display_name: string | null;
+  phone: string | null;
+  email: string | null;
+  commune: string | null;
+  quarter: string | null;
+  avenue_and_number: string | null;
+  description: string | null;
+  configured_at: string | null;
+};
+
+const hospitalSettingsSelect =
+  "id, name, slug, logo_url, status, display_name, phone, email, commune, quarter, avenue_and_number, description, configured_at";
+
 function slugify(name: string): string {
   return name
     .normalize("NFD")
@@ -59,6 +73,61 @@ export async function getHospitalById(id: string): Promise<HospitalRow | null> {
     throw new Error(error.message);
   }
   return (data as HospitalRow | null) ?? null;
+}
+
+export async function getHospitalSettingsById(
+  id: string,
+): Promise<HospitalSettingsRow | null> {
+  const supabase = createAdminClient();
+  const { data, error } = await supabase
+    .from("hospitals")
+    .select(hospitalSettingsSelect)
+    .eq("id", id)
+    .maybeSingle();
+
+  if (error) {
+    throw new Error(error.message);
+  }
+  return (data as HospitalSettingsRow | null) ?? null;
+}
+
+export async function updateHospitalSettings(
+  hospitalId: string,
+  input: {
+    name: string;
+    displayName?: string | null;
+    logoUrl?: string | null;
+    phone?: string | null;
+    email?: string | null;
+    commune?: string | null;
+    quarter?: string | null;
+    avenueAndNumber?: string | null;
+    description?: string | null;
+  },
+): Promise<HospitalSettingsRow> {
+  const supabase = createAdminClient();
+  const { data, error } = await supabase
+    .from("hospitals")
+    .update({
+      name: input.name,
+      display_name: input.displayName?.trim() || null,
+      logo_url: input.logoUrl?.trim() || null,
+      phone: input.phone?.trim() || null,
+      email: input.email?.trim().toLowerCase() || null,
+      commune: input.commune?.trim() || null,
+      quarter: input.quarter?.trim() || null,
+      avenue_and_number: input.avenueAndNumber?.trim() || null,
+      description: input.description?.trim() || null,
+      configured_at: new Date().toISOString(),
+    })
+    .eq("id", hospitalId)
+    .select(hospitalSettingsSelect)
+    .single();
+
+  if (error || !data) {
+    throw new Error(error?.message ?? "Impossible de sauvegarder l'établissement.");
+  }
+  return data as HospitalSettingsRow;
 }
 
 export async function listHospitals(): Promise<HospitalRow[]> {

@@ -71,7 +71,6 @@ export const mainNavItems: NavItem[] = [
 
 export const settingsNavItem: NavItem = {
   title: "Paramètres",
-  href: "/app/parametres",
+  href: "/hospital/parametres",
   icon: Settings,
-  disabled: true,
 };

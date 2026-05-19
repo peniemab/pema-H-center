@@ -6,6 +6,7 @@ export const STAFF_ROLES = [
   "reception",
   "medecin",
   "infirmier",
+  "sage_femme",
   "technicien_labo",
   "radiologue",
   "pharmacien",
@@ -20,6 +21,7 @@ export type HospitalStatus = "pending" | "active" | "suspended";
 
 export type StaffRecord = {
   id: string;
+  user_id: string | null;
   auth0_user_id: string | null;
   hospital_id: string | null;
   email: string;
@@ -48,6 +50,7 @@ export const STAFF_ROLE_LABELS: Record<StaffRole, string> = {
   reception: "Accueil / réception",
   medecin: "Médecin",
   infirmier: "Infirmier(ère) / soins",
+  sage_femme: "Sage-femme",
   technicien_labo: "Technicien laboratoire",
   radiologue: "Radiologue / imagerie",
   pharmacien: "Pharmacien",
@@ -83,6 +86,7 @@ export const INVITABLE_ROLES = [
   "reception",
   "medecin",
   "infirmier",
+  "sage_femme",
   "technicien_labo",
   "radiologue",
   "pharmacien",

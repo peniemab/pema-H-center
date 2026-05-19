@@ -74,6 +74,7 @@ export async function createStaff(input: {
   role: StaffRole;
   firstName?: string | null;
   lastName?: string | null;
+  userId?: string | null;
   auth0UserId?: string | null;
   status?: StaffStatus;
 }): Promise<StaffRow> {
@@ -86,6 +87,7 @@ export async function createStaff(input: {
       first_name: input.firstName ?? null,
       last_name: input.lastName ?? null,
       role: input.role,
+      user_id: input.userId ?? null,
       auth0_user_id: input.auth0UserId ?? null,
       status: input.status ?? "pending",
     })

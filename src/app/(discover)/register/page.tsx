@@ -1,9 +1,22 @@
 import Link from "next/link";
-import { ArrowLeft, Building2 } from "lucide-react";
+import { ArrowLeft, Building2, CheckCircle2, TriangleAlert } from "lucide-react";
 import { ProfessionalRegisterForm } from "@/components/auth/professional-register-form";
-import { brand } from "@/lib/brand";
+import { BrandMark } from "@/components/brand-mark";
+import { getValidOnboardingByRawToken } from "@/lib/db/onboarding";
+import { formatDateTime } from "@/lib/platform/format";
 
-export default function RegisterPage() {
+type RegisterPageProps = {
+  searchParams: Promise<{ invite?: string }>;
+};
+
+export default async function RegisterPage({ searchParams }: RegisterPageProps) {
+  const { invite } = await searchParams;
+  const inviteToken = invite?.trim() ?? "";
+  const invitation = inviteToken
+    ? await getValidOnboardingByRawToken(inviteToken)
+    : null;
+  const hasInvalidInvite = Boolean(inviteToken && !invitation);
+
   return (
     <main className="min-h-dvh bg-background px-5 py-6 sm:px-8">
       <div className="mx-auto flex w-full max-w-3xl flex-col gap-8">
@@ -15,15 +28,7 @@ export default function RegisterPage() {
             <ArrowLeft className="size-4" aria-hidden />
             Retour
           </Link>
-          <div className="flex items-center gap-2">
-            <div
-              className="flex size-9 items-center justify-center rounded-xl bg-primary text-sm font-bold text-primary-foreground"
-              aria-hidden
-            >
-              {brand.shortName.charAt(0)}
-            </div>
-            <p className="font-pema-signature text-lg font-bold">Pema H-Center</p>
-          </div>
+          <BrandMark size="sm" showSubtitle={false} />
         </header>
 
         <section className="rounded-3xl border border-border bg-card p-5 shadow-sm sm:p-8">
@@ -44,7 +49,56 @@ export default function RegisterPage() {
             </div>
           </div>
 
-          <ProfessionalRegisterForm />
+          {invitation ? (
+            <div className="mb-6 rounded-2xl border border-secondary/30 bg-secondary/10 p-4 text-sm">
+              <div className="flex gap-3">
+                <CheckCircle2
+                  className="mt-0.5 size-5 shrink-0 text-secondary"
+                  aria-hidden
+                />
+                <div className="space-y-1">
+                  <p className="font-medium text-foreground">
+                    Invitation PEMA détectée
+                  </p>
+                  <p className="text-muted-foreground">
+                    Vous êtes invité à créer le compte directeur de{" "}
+                    <span className="font-medium text-foreground">
+                      {invitation.draft_hospital_name ?? "cet établissement"}
+                    </span>
+                    .
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    Ce lien expire le {formatDateTime(invitation.expires_at)}.
+                  </p>
+                </div>
+              </div>
+            </div>
+          ) : null}
+
+          {hasInvalidInvite ? (
+            <div className="mb-6 rounded-2xl border border-destructive/30 bg-destructive/10 p-4 text-sm">
+              <div className="flex gap-3">
+                <TriangleAlert
+                  className="mt-0.5 size-5 shrink-0 text-destructive"
+                  aria-hidden
+                />
+                <div className="space-y-1">
+                  <p className="font-medium text-foreground">
+                    Lien d&apos;invitation invalide ou expiré
+                  </p>
+                  <p className="text-muted-foreground">
+                    Contactez PEMA H-Center pour recevoir une nouvelle
+                    invitation.
+                  </p>
+                </div>
+              </div>
+            </div>
+          ) : null}
+
+          <ProfessionalRegisterForm
+            defaultInvitationToken={inviteToken}
+            invitationReadonly={Boolean(invitation)}
+          />
         </section>
       </div>
     </main>

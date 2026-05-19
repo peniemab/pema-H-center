@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { ProfessionalLoginForm } from "@/components/auth/professional-login-form";
+import { BrandMark } from "@/components/brand-mark";
 import { PwaDownloadLink } from "@/components/auth/pwa-download-link";
-import { brand } from "@/lib/brand";
 
 const legalLinks = [
   "Conditions générales",
@@ -16,18 +16,8 @@ export default function EntryPage() {
   return (
     <main className="grid min-h-dvh bg-background lg:grid-cols-2">
       <section className="flex min-h-dvh flex-col px-5 py-6 sm:px-8 lg:px-12">
-        <header className="flex flex-col items-center gap-3 text-center">
-          <div
-            className="flex size-10 items-center justify-center rounded-xl bg-primary text-base font-bold text-primary-foreground"
-            aria-hidden
-          >
-            {brand.shortName.charAt(0)}
-          </div>
-          <div>
-            <p className="font-pema-signature text-lg font-bold tracking-tight">
-              Pema H-Center
-            </p>
-          </div>
+        <header>
+          <BrandMark orientation="center" showSubtitle={false} />
         </header>
 
         <div className="flex flex-1 items-center justify-center py-10">
@@ -83,15 +73,7 @@ export default function EntryPage() {
       </section>
 
       <aside className="hidden min-h-dvh flex-col justify-between overflow-hidden bg-primary p-10 text-primary-foreground lg:flex">
-        <div className="flex items-center gap-3">
-          <div className="flex size-12 items-center justify-center rounded-2xl bg-primary-foreground/15 text-lg font-bold">
-            {brand.shortName.charAt(0)}
-          </div>
-          <div>
-            <p className="text-lg font-semibold">{brand.name}</p>
-            <p className="text-sm text-primary-foreground/75">{brand.productLabel}</p>
-          </div>
-        </div>
+        <BrandMark tone="inverse" size="lg" />
 
         <div className="max-w-lg space-y-6">
           <p className="text-sm font-medium uppercase tracking-[0.24em] text-primary-foreground/70">

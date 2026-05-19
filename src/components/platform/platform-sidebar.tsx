@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { brand } from "@/lib/brand";
+import { BrandMark } from "@/components/brand-mark";
 import { platformNavItems } from "@/lib/platform/navigation";
 import {
   Sidebar,
@@ -30,14 +30,13 @@ export function PlatformSidebar() {
   return (
     <Sidebar>
       <SidebarHeader className="border-b border-sidebar-border">
-        <div className="flex flex-col gap-0.5 px-2 py-1">
-          <span className="text-xs font-semibold uppercase tracking-wider text-secondary">
-            PEMA Platform
-          </span>
-          <span className="text-base font-semibold text-sidebar-foreground">
-            {brand.shortName} SaaS
-          </span>
-        </div>
+        <BrandMark
+          size="sm"
+          tone="sidebar"
+          subtitle="PEMA Platform"
+          className="px-2 py-1"
+          subtitleClassName="uppercase tracking-wider text-secondary"
+        />
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>

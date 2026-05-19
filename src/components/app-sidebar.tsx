@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { brand } from "@/lib/brand";
+import { BrandMark } from "@/components/brand-mark";
 import { mainNavItems, settingsNavItem } from "@/lib/navigation";
 import {
   Sidebar,
@@ -23,14 +23,12 @@ export function AppSidebar() {
   return (
     <Sidebar>
       <SidebarHeader className="border-b border-sidebar-border">
-        <div className="flex flex-col gap-0.5 px-2 py-1">
-          <span className="text-xs font-semibold uppercase tracking-wider text-secondary">
-            {brand.productLabel}
-          </span>
-          <span className="text-base font-semibold text-sidebar-foreground">
-            {brand.name}
-          </span>
-        </div>
+        <BrandMark
+          size="sm"
+          tone="sidebar"
+          className="px-2 py-1"
+          subtitleClassName="uppercase tracking-wider text-secondary"
+        />
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>

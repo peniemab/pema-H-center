@@ -1,32 +1,42 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useActionState, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { PasswordInput } from "@/components/ui/password-input";
+import { registerProfessionalAccount } from "@/lib/register/actions";
 
-export function ProfessionalRegisterForm() {
-  const [message, setMessage] = useState<string | null>(null);
+type ProfessionalRegisterFormProps = {
+  defaultInvitationToken?: string;
+  invitationReadonly?: boolean;
+};
+
+export function ProfessionalRegisterForm({
+  defaultInvitationToken = "",
+  invitationReadonly = false,
+}: ProfessionalRegisterFormProps) {
+  const [state, action, pending] = useActionState(
+    registerProfessionalAccount,
+    null,
+  );
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [clientError, setClientError] = useState<string | null>(null);
 
   function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-
     if (password !== confirmPassword) {
-      setMessage("Les deux mots de passe ne correspondent pas.");
+      event.preventDefault();
+      setClientError("Les deux mots de passe ne correspondent pas.");
       return;
     }
 
-    setMessage(
-      "Compte professionnel prêt à être configuré. La création réelle du compte sera branchée à l'étape backend.",
-    );
+    setClientError(null);
   }
 
   return (
-    <form onSubmit={submit} className="space-y-5">
+    <form action={action} onSubmit={submit} className="space-y-5">
 
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Prénom" name="firstName" required />
@@ -85,6 +95,7 @@ export function ProfessionalRegisterForm() {
             <select
               name="commune"
               defaultValue=""
+            required
               className="h-10 w-full rounded-lg border border-input bg-background px-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
             >
               <option value="" disabled>
@@ -132,6 +143,7 @@ export function ProfessionalRegisterForm() {
             name="specialty"
             className="h-10 w-full rounded-lg border border-input bg-background px-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
             defaultValue=""
+            required
           >
             <option value="" disabled>
               Sélectionner une spécialité
@@ -202,6 +214,7 @@ export function ProfessionalRegisterForm() {
             name="professionalRole"
             className="h-10 w-full rounded-lg border border-input bg-background px-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
             defaultValue=""
+            required
           >
             <option value="" disabled>
               Sélectionner une fonction
@@ -212,7 +225,7 @@ export function ProfessionalRegisterForm() {
             <option value="infirmier">Infirmier / infirmière</option>
             <option value="sage_femme">Sage-femme</option>
             <option value="pharmacien">Pharmacien</option>
-            <option value="technicien-labo">Technicien laboratoire</option>
+            <option value="technicien_labo">Technicien laboratoire</option>
             <option value="radiologue">Radiologue / imagerie</option>
             <option value="reception">Accueil / réception</option>
             <option value="caisse">Caisse / facturation</option>
@@ -227,6 +240,8 @@ export function ProfessionalRegisterForm() {
           label="Lien ou code d'invitation"
           name="invitationToken"
           placeholder="Collez le lien reçu ou le code transmis par votre établissement"
+          defaultValue={defaultInvitationToken}
+          readOnly={invitationReadonly}
           required
         />
         <p className="text-xs leading-relaxed text-muted-foreground">
@@ -275,14 +290,14 @@ export function ProfessionalRegisterForm() {
         moment depuis votre espace professionnel.
       </p>
 
-      <Button type="submit" size="lg" className="h-11 w-full">
-        Créer mon compte professionnel
+      <Button type="submit" size="lg" className="h-11 w-full" disabled={pending}>
+        {pending ? "Création du compte…" : "Créer mon compte professionnel"}
         <ArrowRight className="size-4" aria-hidden />
       </Button>
 
-      {message ? (
-        <p className="text-center text-sm font-medium text-primary" role="status">
-          {message}
+      {clientError || state?.ok === false ? (
+        <p className="text-center text-sm font-medium text-destructive" role="alert">
+          {clientError ?? state?.error}
         </p>
       ) : null}
     </form>
@@ -295,12 +310,16 @@ function Field({
   type = "text",
   placeholder,
   required,
+  defaultValue,
+  readOnly,
 }: {
   label: string;
   name: string;
   type?: string;
   placeholder?: string;
   required?: boolean;
+  defaultValue?: string;
+  readOnly?: boolean;
 }) {
   return (
     <label className="space-y-2 text-sm font-medium">
@@ -310,6 +329,8 @@ function Field({
         type={type}
         placeholder={placeholder}
         required={required}
+        defaultValue={defaultValue}
+        readOnly={readOnly}
         className="h-10 bg-background"
       />
     </label>
