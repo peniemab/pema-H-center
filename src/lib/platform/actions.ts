@@ -26,20 +26,25 @@ export type ActionResult =
 
 /** Superadmin : nouveau lien (hôpital créé au callback). */
 export async function generateOnboardingLink(input?: {
-  directorEmail?: string;
+  hospitalName?: string;
   internalNote?: string;
 }): Promise<GenerateOnboardingLinkResult> {
   try {
     const session = await requireSuperadmin();
+    const hospitalName = input?.hospitalName?.trim();
+    if (!hospitalName) {
+      return { ok: false, error: "Le nom de l'hôpital est requis." };
+    }
+
     const { raw, hash } = generateOpaqueToken();
-    const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+    const expiresAt = new Date(Date.now() + 72 * 60 * 60 * 1000);
 
     const row = await createOnboardingToken({
       tokenHash: hash,
       rawToken: raw,
       expiresAt,
-      createdByAuth0UserId: session.staff.auth0_user_id,
-      email: input?.directorEmail?.trim() || null,
+      createdByUserId: session.staff.user_id,
+      hospitalName,
       internalNote: input?.internalNote,
     });
 

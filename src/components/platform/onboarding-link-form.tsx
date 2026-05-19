@@ -18,7 +18,7 @@ import { cn } from "@/lib/utils";
 
 export function OnboardingLinkForm() {
   const [pending, startTransition] = useTransition();
-  const [directorEmail, setDirectorEmail] = useState("");
+  const [hospitalName, setHospitalName] = useState("");
   const [internalNote, setInternalNote] = useState("");
   const [result, setResult] = useState<
     Awaited<ReturnType<typeof generateOnboardingLink>> | null
@@ -29,19 +29,19 @@ export function OnboardingLinkForm() {
       <CardHeader>
         <CardTitle>Nouvel hôpital</CardTitle>
         <CardDescription>
-          Génère un lien d&apos;onboarding valable 7 jours. L&apos;établissement
-          et le compte directeur sont créés lorsque le lien est utilisé.
+          Génère un lien valable 72h. L&apos;hôpital et le compte directeur sont
+          créés lorsque le lien est utilisé.
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         <div className="grid gap-2">
-          <Label htmlFor="director-email">E-mail du directeur (optionnel)</Label>
+          <Label htmlFor="hospital-name">Nom de l&apos;hôpital</Label>
           <Input
-            id="director-email"
-            type="email"
-            placeholder="directeur@hopital.cd"
-            value={directorEmail}
-            onChange={(e) => setDirectorEmail(e.target.value)}
+            id="hospital-name"
+            type="text"
+            placeholder="Clinique Bondeko"
+            value={hospitalName}
+            onChange={(e) => setHospitalName(e.target.value)}
           />
         </div>
         <div className="grid gap-2">
@@ -64,7 +64,7 @@ export function OnboardingLinkForm() {
             startTransition(async () => {
               setResult(
                 await generateOnboardingLink({
-                  directorEmail: directorEmail || undefined,
+                  hospitalName,
                   internalNote: internalNote || undefined,
                 }),
               );

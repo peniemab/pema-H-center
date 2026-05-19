@@ -1,12 +1,14 @@
 "use client";
 
-import type { User } from "@auth0/nextjs-auth0/types";
 import { AppHeader } from "@/components/app-header";
 import { AppSidebar } from "@/components/app-sidebar";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 
 type AppShellProps = {
-  user: User;
+  user: {
+    email?: string | null;
+    name?: string | null;
+  };
   children: React.ReactNode;
 };
 

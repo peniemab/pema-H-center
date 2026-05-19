@@ -13,7 +13,7 @@ export function LogoutIconButton({ className }: LogoutIconButtonProps) {
     <ButtonAnchor
       variant="ghost"
       size="icon-sm"
-      href="/auth/logout"
+      href="/logout"
       aria-label={brand.texts.logoutButton}
       title={brand.texts.logoutButton}
       className={cn("shrink-0 text-muted-foreground hover:text-foreground", className)}

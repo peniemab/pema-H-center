@@ -5,12 +5,11 @@ import {
   INVITABLE_ROLES,
 } from "@/lib/auth/types";
 import { getHospitalById } from "@/lib/db/hospitals";
-import { getStaffByAuth0UserId } from "@/lib/db/staff";
-import { buildAuthLoginPath } from "@/lib/auth/auth-urls";
-import { auth0 } from "@/lib/auth0";
+import { getStaffByUserId } from "@/lib/db/staff";
+import { createClient } from "@/lib/supabase/server";
 
-async function loadResolved(auth0UserId: string): Promise<ResolvedStaff | null> {
-  const staff = await getStaffByAuth0UserId(auth0UserId);
+async function loadResolved(userId: string): Promise<ResolvedStaff | null> {
+  const staff = await getStaffByUserId(userId);
   if (!staff || staff.status !== "active") {
     return null;
   }
@@ -39,18 +38,19 @@ async function loadResolved(auth0UserId: string): Promise<ResolvedStaff | null> 
 }
 
 export async function requireSession() {
-  const session = await auth0.getSession();
-  if (!session?.user?.sub) {
-    redirect(buildAuthLoginPath());
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getUser();
+  if (!data.user) {
+    redirect("/");
   }
-  return session;
+  return data.user;
 }
 
 export async function requireRole(
   allowedRoles: StaffRole[],
 ): Promise<ResolvedStaff> {
-  const session = await requireSession();
-  const resolved = await loadResolved(session.user.sub!);
+  const user = await requireSession();
+  const resolved = await loadResolved(user.id);
 
   if (!resolved || !allowedRoles.includes(resolved.staff.role)) {
     redirect("/auth/error?code=unauthorized");

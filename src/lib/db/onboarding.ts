@@ -26,8 +26,10 @@ export async function createOnboardingToken(input: {
   rawToken: string;
   expiresAt: Date;
   createdByAuth0UserId?: string | null;
+  createdByUserId?: string | null;
   email?: string | null;
   hospitalId?: string | null;
+  hospitalName?: string | null;
   internalNote?: string | null;
 }): Promise<OnboardingTokenRow> {
   const supabase = createAdminClient();
@@ -38,8 +40,10 @@ export async function createOnboardingToken(input: {
       raw_token: input.rawToken,
       expires_at: input.expiresAt.toISOString(),
       created_by_auth0_user_id: input.createdByAuth0UserId ?? null,
+      created_by_user_id: input.createdByUserId ?? null,
       email: input.email?.toLowerCase() ?? null,
       hospital_id: input.hospitalId ?? null,
+      draft_hospital_name: input.hospitalName?.trim() || null,
       internal_note: input.internalNote?.trim() || null,
     })
     .select(onboardingSelect)

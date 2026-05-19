@@ -1,16 +1,18 @@
 "use client";
 
-import type { User } from "@auth0/nextjs-auth0/types";
 import { brand } from "@/lib/brand";
 import { LogoutIconButton } from "@/components/logout-icon-button";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 
 type AppHeaderProps = {
-  user: User;
+  user: {
+    email?: string | null;
+    name?: string | null;
+  };
 };
 
-function getInitials(user: User) {
+function getInitials(user: AppHeaderProps["user"]) {
   const source = user.name ?? user.email ?? "?";
   return source
     .split(" ")
@@ -30,7 +32,6 @@ export function AppHeader({ user }: AppHeaderProps) {
         </p>
       </div>
       <Avatar className="size-8" title={user.email ?? undefined}>
-        {user.picture ? <AvatarImage src={user.picture} alt="" /> : null}
         <AvatarFallback>{getInitials(user)}</AvatarFallback>
       </Avatar>
       <LogoutIconButton />

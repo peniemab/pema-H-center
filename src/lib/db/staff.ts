@@ -3,6 +3,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 
 export type StaffRow = {
   id: string;
+  user_id: string | null;
   auth0_user_id: string | null;
   hospital_id: string | null;
   email: string;
@@ -13,7 +14,21 @@ export type StaffRow = {
 };
 
 const staffSelect =
-  "id, auth0_user_id, hospital_id, email, first_name, last_name, role, status";
+  "id, user_id, auth0_user_id, hospital_id, email, first_name, last_name, role, status";
+
+export async function getStaffByUserId(userId: string): Promise<StaffRow | null> {
+  const supabase = createAdminClient();
+  const { data, error } = await supabase
+    .from("staff")
+    .select(staffSelect)
+    .eq("user_id", userId)
+    .maybeSingle();
+
+  if (error) {
+    throw new Error(error.message);
+  }
+  return (data as StaffRow | null) ?? null;
+}
 
 export async function getStaffByAuth0UserId(
   auth0UserId: string,

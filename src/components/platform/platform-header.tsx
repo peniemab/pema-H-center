@@ -1,19 +1,16 @@
 "use client";
 
-import type { User } from "@auth0/nextjs-auth0/types";
 import type { StaffRow } from "@/lib/db/staff";
 import { LogoutIconButton } from "@/components/logout-icon-button";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 
 type PlatformHeaderProps = {
-  user: User;
   staff: Pick<StaffRow, "first_name" | "last_name" | "email">;
 };
 
 function getInitials(
   staff: Pick<StaffRow, "first_name" | "last_name" | "email">,
-  user: User,
 ) {
   const fromStaff = [staff.first_name, staff.last_name]
     .filter(Boolean)
@@ -22,7 +19,7 @@ function getInitials(
   if (fromStaff.length >= 1) {
     return fromStaff.slice(0, 2).toUpperCase();
   }
-  const source = user.name ?? user.email ?? "?";
+  const source = staff.email ?? "?";
   return source
     .split(" ")
     .map((part) => part.charAt(0))
@@ -31,7 +28,7 @@ function getInitials(
     .toUpperCase();
 }
 
-export function PlatformHeader({ user, staff }: PlatformHeaderProps) {
+export function PlatformHeader({ staff }: PlatformHeaderProps) {
   return (
     <header className="flex h-14 shrink-0 items-center gap-3 border-b border-border bg-background px-4">
       <SidebarTrigger />
@@ -47,8 +44,7 @@ export function PlatformHeader({ user, staff }: PlatformHeaderProps) {
         Superadmin
       </span>
       <Avatar className="size-8" title={staff.email}>
-        {user.picture ? <AvatarImage src={user.picture} alt="" /> : null}
-        <AvatarFallback>{getInitials(staff, user)}</AvatarFallback>
+        <AvatarFallback>{getInitials(staff)}</AvatarFallback>
       </Avatar>
       <LogoutIconButton />
     </header>

@@ -1,15 +1,9 @@
 import { NextResponse } from "next/server";
-import {
-  redirectPathForResolved,
-  resolveStaff,
-} from "@/lib/auth/resolve-staff";
-import {
-  clearAuthFlowCookies,
-  getOnboardingCookie,
-} from "@/lib/auth/cookies";
-import { buildAuthLoginPath } from "@/lib/auth/auth-urls";
-import { getOnboardingTokenByRaw } from "@/lib/db/onboarding";
-import { auth0 } from "@/lib/auth0";
+import { redirectPathForResolved } from "@/lib/auth/resolve-staff";
+import { clearAuthFlowCookies } from "@/lib/auth/cookies";
+import { getHospitalById } from "@/lib/db/hospitals";
+import { getStaffByUserId } from "@/lib/db/staff";
+import { createClient } from "@/lib/supabase/server";
 
 function isSupabaseConfigError(error: unknown): boolean {
   return (
@@ -18,51 +12,35 @@ function isSupabaseConfigError(error: unknown): boolean {
 }
 
 export async function GET(request: Request) {
-  const session = await auth0.getSession();
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getUser();
   const origin = new URL(request.url).origin;
 
-  if (!session?.user) {
-    return NextResponse.redirect(new URL(buildAuthLoginPath(), origin));
+  if (!data.user) {
+    return NextResponse.redirect(new URL("/", origin));
   }
 
   try {
-    const resolved = await resolveStaff(session);
+    const staff = await getStaffByUserId(data.user.id);
 
-    if (!resolved) {
+    if (!staff || staff.status !== "active") {
       await clearAuthFlowCookies();
       return NextResponse.redirect(new URL("/", origin));
     }
 
+    const hospital =
+      staff.hospital_id != null ? await getHospitalById(staff.hospital_id) : null;
+
     return NextResponse.redirect(
-      new URL(redirectPathForResolved(resolved), origin),
+      new URL(redirectPathForResolved({ staff, hospital }), origin),
     );
   } catch (error) {
     if (isSupabaseConfigError(error)) {
       await clearAuthFlowCookies();
       return NextResponse.redirect(new URL("/auth/error?code=config", origin));
     }
-    if (
-      error instanceof Error &&
-      error.message.includes("e-mail Auth0 ne correspond pas")
-    ) {
-      const params = new URLSearchParams({ code: "onboarding_email" });
-      const connected = session.user.email?.toLowerCase();
-      if (connected) {
-        params.set("connected", connected);
-      }
-      const onboardingToken = await getOnboardingCookie();
-      if (onboardingToken) {
-        const row = await getOnboardingTokenByRaw(onboardingToken);
-        if (row?.draft_email) {
-          params.set("expected", row.draft_email.toLowerCase());
-        }
-      }
-      return NextResponse.redirect(
-        new URL(`/auth/error?${params.toString()}`, origin),
-      );
-    }
     await clearAuthFlowCookies();
-    console.error("[post-login] resolveStaff:", error);
+    console.error("[post-login] resolve Supabase staff:", error);
     return NextResponse.redirect(
       new URL("/auth/error?code=provision", origin),
     );

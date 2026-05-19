@@ -1,17 +1,18 @@
 import { redirect } from "next/navigation";
 import { AppShell } from "@/components/app-shell";
 import { requireOperationalStaff } from "@/lib/auth/require-role";
-import { auth0 } from "@/lib/auth0";
+import { createClient } from "@/lib/supabase/server";
 
 export default async function AppLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const session = await auth0.getSession();
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getUser();
 
-  if (!session?.user) {
-    redirect("/auth/login");
+  if (!data.user) {
+    redirect("/");
   }
 
   const resolved = await requireOperationalStaff();
@@ -26,5 +27,16 @@ export default async function AppLayout({
     redirect("/hospital");
   }
 
-  return <AppShell user={session.user}>{children}</AppShell>;
+  return (
+    <AppShell
+      user={{
+        email: data.user.email,
+        name: [resolved.staff.first_name, resolved.staff.last_name]
+          .filter(Boolean)
+          .join(" "),
+      }}
+    >
+      {children}
+    </AppShell>
+  );
 }

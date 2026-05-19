@@ -2,16 +2,15 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import { ArrowRight, Eye, EyeOff } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/ui/password-input";
 
 export function ProfessionalRegisterForm() {
   const [message, setMessage] = useState<string | null>(null);
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -243,18 +242,12 @@ export function ProfessionalRegisterForm() {
           name="password"
           value={password}
           onChange={setPassword}
-          visible={showPassword}
-          onToggleVisible={() => setShowPassword((visible) => !visible)}
         />
         <PasswordField
           label="Confirmer le mot de passe"
           name="confirmPassword"
           value={confirmPassword}
           onChange={setConfirmPassword}
-          visible={showConfirmPassword}
-          onToggleVisible={() =>
-            setShowConfirmPassword((visible) => !visible)
-          }
         />
       </div>
       <p className="-mt-2 text-xs leading-relaxed text-amber-700 dark:text-amber-300">
@@ -328,42 +321,23 @@ function PasswordField({
   name,
   value,
   onChange,
-  visible,
-  onToggleVisible,
 }: {
   label: string;
   name: string;
   value: string;
   onChange: (value: string) => void;
-  visible: boolean;
-  onToggleVisible: () => void;
 }) {
   return (
     <label className="space-y-2 text-sm font-medium">
       {label}
-      <div className="relative">
-        <Input
-          name={name}
-          type={visible ? "text" : "password"}
-          value={value}
-          onChange={(event) => onChange(event.target.value)}
-          placeholder="********"
-          required
-          className="h-10 bg-background pr-10"
-        />
-        <button
-          type="button"
-          onClick={onToggleVisible}
-          className="absolute inset-y-0 right-2 inline-flex items-center text-muted-foreground hover:text-foreground"
-          aria-label={visible ? "Masquer le mot de passe" : "Afficher le mot de passe"}
-        >
-          {visible ? (
-            <EyeOff className="size-4" aria-hidden />
-          ) : (
-            <Eye className="size-4" aria-hidden />
-          )}
-        </button>
-      </div>
+      <PasswordInput
+        name={name}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        placeholder="********"
+        required
+        className="h-10 bg-background pr-10"
+      />
     </label>
   );
 }
