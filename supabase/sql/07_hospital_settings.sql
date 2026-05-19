@@ -12,6 +12,9 @@ alter table public.hospitals
   add column if not exists commune text,
   add column if not exists quarter text,
   add column if not exists avenue_and_number text,
+  add column if not exists rccm text,
+  add column if not exists tax_number text,
+  add column if not exists national_identification text,
   add column if not exists description text,
   add column if not exists configured_at timestamptz;
 
@@ -27,6 +30,9 @@ alter table public.hospitals
 --     'commune',
 --     'quarter',
 --     'avenue_and_number',
+--     'rccm',
+--     'tax_number',
+--     'national_identification',
 --     'description',
 --     'configured_at'
 --   );

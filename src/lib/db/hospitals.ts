@@ -16,12 +16,15 @@ export type HospitalSettingsRow = HospitalRow & {
   commune: string | null;
   quarter: string | null;
   avenue_and_number: string | null;
+  rccm: string | null;
+  tax_number: string | null;
+  national_identification: string | null;
   description: string | null;
   configured_at: string | null;
 };
 
 const hospitalSettingsSelect =
-  "id, name, slug, logo_url, status, display_name, phone, email, commune, quarter, avenue_and_number, description, configured_at";
+  "id, name, slug, logo_url, status, display_name, phone, email, commune, quarter, avenue_and_number, rccm, tax_number, national_identification, description, configured_at";
 
 function slugify(name: string): string {
   return name
@@ -102,6 +105,9 @@ export async function updateHospitalSettings(
     commune?: string | null;
     quarter?: string | null;
     avenueAndNumber?: string | null;
+    rccm?: string | null;
+    taxNumber?: string | null;
+    nationalIdentification?: string | null;
     description?: string | null;
   },
 ): Promise<HospitalSettingsRow> {
@@ -117,6 +123,9 @@ export async function updateHospitalSettings(
       commune: input.commune?.trim() || null,
       quarter: input.quarter?.trim() || null,
       avenue_and_number: input.avenueAndNumber?.trim() || null,
+      rccm: input.rccm?.trim() || null,
+      tax_number: input.taxNumber?.trim() || null,
+      national_identification: input.nationalIdentification?.trim() || null,
       description: input.description?.trim() || null,
       configured_at: new Date().toISOString(),
     })

@@ -44,6 +44,9 @@ export async function updateHospitalSettingsAction(
       commune: readString(formData, "commune"),
       quarter: readString(formData, "quarter"),
       avenueAndNumber: readString(formData, "avenueAndNumber"),
+      rccm: readString(formData, "rccm"),
+      taxNumber: readString(formData, "taxNumber"),
+      nationalIdentification: readString(formData, "nationalIdentification"),
       description: readString(formData, "description"),
     });
 

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2, LockKeyhole } from "lucide-react";
 import { HospitalSettingsForm } from "@/components/hospital/hospital-settings-form";
 import { requireHospitalDirection } from "@/lib/auth/require-role";
 import { getHospitalSettingsById } from "@/lib/db/hospitals";
@@ -44,11 +44,11 @@ export default async function HospitalSettingsPage() {
         <div className="flex flex-col gap-1">
           <p className="text-sm font-medium text-muted-foreground">Paramètres</p>
           <h1 className="text-2xl font-semibold tracking-tight">
-            Configuration de l'hôpital
+            Paramètres de l'établissement
           </h1>
           <p className="max-w-2xl text-sm text-muted-foreground">
-            Complétez les informations de base de votre établissement avant
-            d'inviter l'équipe et d'activer progressivement les modules.
+            Retrouvez ici les sous-paramètres de votre hôpital : identité,
+            équipe, sécurité et modules. Chaque bloc se configure séparément.
           </p>
         </div>
         <Link
@@ -61,7 +61,22 @@ export default async function HospitalSettingsPage() {
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[1fr_20rem]">
-        <HospitalSettingsForm hospital={hospital} />
+        <div className="flex flex-col gap-4">
+          <HospitalSettingsForm hospital={hospital} />
+
+          <LockedSettingsCard
+            title="Équipe, rôles et permissions"
+            description="Gestion fine des membres, profils d'accès et droits par module."
+          />
+          <LockedSettingsCard
+            title="Modules et préférences"
+            description="Activation progressive des modules métier, règles internes et options de fonctionnement."
+          />
+          <LockedSettingsCard
+            title="Sécurité du compte"
+            description="Réauthentification, sessions, politiques de mot de passe et contrôles sensibles."
+          />
+        </div>
 
         <aside className="flex flex-col gap-4">
           <Card>
@@ -96,5 +111,30 @@ export default async function HospitalSettingsPage() {
         </aside>
       </div>
     </main>
+  );
+}
+
+function LockedSettingsCard({
+  title,
+  description,
+}: {
+  title: string;
+  description: string;
+}) {
+  return (
+    <Card className="opacity-75">
+      <CardHeader className="gap-3 sm:flex sm:flex-row sm:items-start">
+        <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-muted text-muted-foreground">
+          <LockKeyhole className="size-5" aria-hidden />
+        </div>
+        <div className="flex flex-col gap-1">
+          <CardTitle>{title}</CardTitle>
+          <CardDescription>{description}</CardDescription>
+          <p className="text-xs font-medium text-muted-foreground">
+            Sera configuré dans une prochaine étape.
+          </p>
+        </div>
+      </CardHeader>
+    </Card>
   );
 }
