@@ -52,6 +52,8 @@ Ouvrir [http://localhost:3000](http://localhost:3000).
 | `AUTH0_DOMAIN` | Domaine tenant (`xxx.auth0.com`, sans `https://`) |
 | `AUTH0_CLIENT_ID` | Client ID de l'application |
 | `AUTH0_CLIENT_SECRET` | Client Secret |
+| `NEXT_PUBLIC_SUPABASE_URL` | URL du projet Supabase |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Clé publishable (côté client) |
 
 ## Scripts
 

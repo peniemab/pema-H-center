@@ -1,10 +1,13 @@
 import type { LucideIcon } from "lucide-react";
 import {
   LayoutDashboard,
+  ListOrdered,
   Users,
   Pill,
   FlaskConical,
   Wallet,
+  ShieldCheck,
+  BarChart3,
   Settings,
 } from "lucide-react";
 
@@ -19,8 +22,14 @@ export type NavItem = {
 export const mainNavItems: NavItem[] = [
   {
     title: "Tableau de bord",
-    href: "/app",
+    href: "/hospital",
     icon: LayoutDashboard,
+  },
+  {
+    title: "Accueil & file d'attente",
+    href: "/app/accueil",
+    icon: ListOrdered,
+    disabled: true,
   },
   {
     title: "Patients",
@@ -44,6 +53,18 @@ export const mainNavItems: NavItem[] = [
     title: "Caisse",
     href: "/app/caisse",
     icon: Wallet,
+    disabled: true,
+  },
+  {
+    title: "Comptabilité & rapports",
+    href: "/app/comptabilite",
+    icon: BarChart3,
+    disabled: true,
+  },
+  {
+    title: "Audit & traçabilité",
+    href: "/app/audit",
+    icon: ShieldCheck,
     disabled: true,
   },
 ];

@@ -1,17 +1,9 @@
 "use client";
 
 import type { User } from "@auth0/nextjs-auth0/types";
-import { LogOut, UserRound } from "lucide-react";
 import { brand } from "@/lib/brand";
+import { LogoutIconButton } from "@/components/logout-icon-button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 
 type AppHeaderProps = {
@@ -37,39 +29,11 @@ export function AppHeader({ user }: AppHeaderProps) {
           {brand.texts.dashboardGreeting}
         </p>
       </div>
-      <DropdownMenu>
-        <DropdownMenuTrigger className="flex items-center gap-2 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring">
-          <Avatar className="size-8">
-            {user.picture ? (
-              <AvatarImage src={user.picture} alt="" />
-            ) : null}
-            <AvatarFallback>{getInitials(user)}</AvatarFallback>
-          </Avatar>
-          <span className="hidden max-w-40 truncate text-sm font-medium sm:inline">
-            {user.name ?? user.email}
-          </span>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-56">
-          <DropdownMenuLabel className="font-normal">
-            <div className="flex flex-col gap-1">
-              <p className="text-sm font-medium">{user.name ?? "Utilisateur"}</p>
-              {user.email ? (
-                <p className="text-xs text-muted-foreground">{user.email}</p>
-              ) : null}
-            </div>
-          </DropdownMenuLabel>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem disabled>
-            <UserRound data-icon="inline-start" />
-            Mon profil
-          </DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem render={<a href="/auth/logout" />}>
-            <LogOut data-icon="inline-start" />
-            {brand.texts.logoutButton}
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+      <Avatar className="size-8" title={user.email ?? undefined}>
+        {user.picture ? <AvatarImage src={user.picture} alt="" /> : null}
+        <AvatarFallback>{getInitials(user)}</AvatarFallback>
+      </Avatar>
+      <LogoutIconButton />
     </header>
   );
 }

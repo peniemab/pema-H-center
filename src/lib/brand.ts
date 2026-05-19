@@ -1,17 +1,10 @@
 /**
  * Charte PEMA H-Center — modifiez les textes et couleurs ici.
- *
- * PEMA H-Center = application ERP pour hôpitaux (pas un établissement de soins).
- *
- * Page de connexion Auth0 : Dashboard → Branding → Universal Login
- * Copiez `colors.primary` et `colors.primaryDark` pour harmoniser l’écran de login.
  */
 export const brand = {
   name: "PEMA H-Center",
   shortName: "PEMA",
-  /** Sous-titre produit (header, manifest) */
   productLabel: "ERP pour hôpitaux",
-  /** Phrase de présentation officielle */
   slogan: "Un logiciel d'hôpital conçu pour faire la différence.",
   tagline: "Un logiciel d'hôpital conçu pour faire la différence.",
 
@@ -29,6 +22,7 @@ export const brand = {
 
   texts: {
     loginButton: "Se connecter",
+    signupButton: "Créer mon compte",
     logoutButton: "Se déconnecter",
     loading: "Vérification de votre session…",
     entryTitle: "PEMA H-Center",
@@ -49,10 +43,32 @@ export const brand = {
       "Impossible de joindre PEMA H-Center. Vérifiez votre connexion réseau, puis réessayez.",
     footer:
       "PEMA H-Center — ERP pour hôpitaux. Données traitées conformément à la réglementation en vigueur.",
+    discoverBadge: "Mode découverte",
+    discoverHint:
+      "Parcourez les modules sans connexion. Aucune donnée réelle n'est affichée.",
+    obtainAccessButton: "Obtenir l'accès",
+    noHospitalTitle: "Aucun établissement rattaché",
+    noHospitalDescription:
+      "Votre compte est actif, mais vous n'appartenez à aucun hôpital. Contactez le responsable de votre établissement ou PEMA H-Center pour recevoir un lien d'invitation.",
+    modulePreviewLocked:
+      "Disponible après invitation — consultation uniquement en mode découverte.",
   },
 } as const;
 
-/** Paramètres Auth0 pour l’écran de connexion en français */
-export const authLoginUrl = `/auth/login?${new URLSearchParams({
-  ui_locales: "fr",
-}).toString()}`;
+import {
+  buildAuthLoginPath,
+  buildAuthSignupPath,
+  buildAuthSignupViaLogoutPath,
+} from "@/lib/auth/auth-urls";
+
+/** Auth0 : connexion ou inscription (Universal Login). */
+export const authLoginUrl = buildAuthLoginPath();
+
+export function authSignupUrl(email?: string) {
+  return buildAuthSignupPath(email);
+}
+
+/** Inscription après formulaire : déconnexion puis Auth0 signup (évite session superadmin). */
+export function authSignupViaLogoutUrl(email?: string) {
+  return buildAuthSignupViaLogoutPath(email);
+}
